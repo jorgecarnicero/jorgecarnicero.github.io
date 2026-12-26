@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Padel AI System | Jorge Carnicero</title>
+<meta name="description" content="Un juez de silla que mira el saque de pádel con la cámara de un móvil y dice si es válido o falta.">
+<link rel="canonical" href="https://jorgecarnicero.github.io/es/projects/padel-ai-system.html">
+<link rel="alternate" hreflang="en" href="https://jorgecarnicero.github.io/projects/padel-ai-system.html">
+<link rel="alternate" hreflang="es" href="https://jorgecarnicero.github.io/es/projects/padel-ai-system.html">
+<link rel="alternate" hreflang="x-default" href="https://jorgecarnicero.github.io/projects/padel-ai-system.html">
+<meta property="og:title" content="Padel AI System | Jorge Carnicero">
+<meta property="og:description" content="Un juez de silla que mira el saque de pádel con la cámara de un móvil y dice si es válido o falta.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jorgecarnicero.github.io/es/projects/padel-ai-system.html">
+<meta property="og:image" content="https://jorgecarnicero.github.io/assets/img/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F3F2EF">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css">
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/*.pdf"}}]},"eagerness":"moderate"}]}</script>
+<script src="../../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+<header><nav class="bar" aria-label="Principal"><a class="name" href="../index.html">Jorge Carnicero</a><a class="projects" href="../projects.html" aria-current=page>Proyectos</a><a class="cv" href="../../assets/Jorge_Carnicero_CV.pdf">CV</a><a class="lang" href="../../projects/padel-ai-system.html" hreflang="en" lang="en" aria-label="View in English">EN</a><a class="go" href="mailto:jorgecarniceroprincipe@gmail.com">Escríbeme</a></nav></header>
+<main id="main">
+<article><div class="case"><h1>Padel AI System</h1><p class="lead">Un juez de silla que mira el saque de pádel con la cámara de un móvil y dice si es válido o falta.</p><div class="main"><figure><div class="frame left" style="view-transition-name:padel-ai-system"><img src="../../assets/img/padel-6.webp" width="1100" height="619" alt="Un saque marcado como válido: la bola está por debajo de la línea de la cintura" decoding="async"></div><figcaption>La imagen de prueba que guarda la aplicación, en blanco y negro. En rojo, lo que dibujó: la bola, la línea de la cintura y la decisión.</figcaption></figure><ul class="links"><li><a href="https://github.com/jorgecarnicero/Padel-AI-System">Código</a></li><li><a href="https://github.com/jorgecarnicero/Padel-AI-System/blob/main/documentation.pdf">Memoria (PDF)</a></li></ul></div><div class="aside"><dl class="spec"><div><dt>Resultado</dt><dd>Juzga saques en tiempo real, de 20 a 25 fps</dd></div><div><dt>Dónde</dt><dd>Visión por Computador I, ICAI</dd></div><div><dt>Cuándo</dt><dd>Terminado en enero de 2026</dd></div><div><dt>Equipo</dt><dd>Jorge Carnicero, Andrés Gil Vicente</dd></div><div><dt>Tecnología</dt><dd>Python, OpenCV, YOLOv8-Pose, filtro de Kalman, Streamlit</dd></div></dl></div></div>
+<div class="body"><section><h2>Problema</h2><div class="in"><p>En pádel, la bola del saque se golpea a la altura de la cintura o por debajo. Pasa en un instante, y los partidos de aficionados no tienen árbitro. Queríamos juzgarlo con la cámara de un solo móvil.</p></div></section><section><h2>Mi papel</h2><div class="in"><p>Hice la visión del pádel: las máscaras de color y movimiento, el seguimiento de la bola, la postura del jugador y la decisión del saque. La contraseña visual que desbloquea la aplicación no fue mi parte.</p></div></section>
+<section><h2>Cómo funciona</h2><div class="in"><ol class="steps"><li><p><b>Encontrar la bola.</b> Las máscaras de color y movimiento la localizan, el flujo óptico afina la trayectoria y un filtro de Kalman cubre los fotogramas en los que desaparece.</p></li><li><p><b>Encontrar la cintura.</b> YOLOv8-Pose da las caderas y los tobillos del jugador.</p></li><li><p><b>Detectar el golpe.</b> Un pico en la aceleración de la bola marca el impacto.</p></li><li><p><b>Decidir.</b> Se compara la altura de la bola en el impacto con la línea de la cintura. La aplicación muestra la decisión y guarda una foto como prueba.</p></li></ol><p>Para desbloquear la aplicación, se enseña a la cámara una secuencia de cuatro figuras dibujadas a mano, que reconoce con visión clásica.</p></div></section>
+<section><h2>Resultado</h2><div class="in"><ul class="dots"><li>Funciona en tiempo real, de 20 a 25 fotogramas por segundo.</li><li>Cada saque deja una imagen como prueba.</li></ul></div></section><div class="wide"><figure class=""><div class="frame left"><img src="../../assets/img/padel-1.webp" width="1100" height="619" alt="Saque marcado como válido" loading=lazy decoding="async"></div></figure><figure class=""><div class="frame left"><img src="../../assets/img/padel-5.webp" width="1100" height="619" alt="Saque marcado como no válido" loading=lazy decoding="async"></div></figure></div>
+<section><h2>Enlaces</h2><div class="in"><ul class="links"><li><a href="https://github.com/jorgecarnicero/Padel-AI-System">Código</a></li><li><a href="https://github.com/jorgecarnicero/Padel-AI-System/blob/main/documentation.pdf">Memoria (PDF)</a></li></ul></div></section></div></article>
+<a class="next" href="kindling.html">Siguiente proyecto<b>Kindling</b></a>
+</main>
+<footer class="foot"><h2>¿Buscas a alguien de robótica o visión por computador?</h2><a class="mail" href="mailto:jorgecarniceroprincipe@gmail.com">jorgecarniceroprincipe@gmail.com</a>
+<ul><li><a href="../../assets/Jorge_Carnicero_CV.pdf">Descargar CV (PDF, en inglés)</a></li><li><a href="https://github.com/jorgecarnicero">GitHub</a></li><li><a href="https://www.linkedin.com/in/jorge-carnicero/">LinkedIn</a></li></ul>
+<i>Referencias disponibles si las pides.</i></footer>
+</body>
+</html>

@@ -1,0 +1,7 @@
+# Material de trabajo: no se publica
+contenido/
+PRODUCT.md
+DESIGN.md
+__pycache__/
+.impeccable/
+.claude/

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GA2MODEL | Jorge Carnicero</title>
+<meta name="description" content="Convierte los planos en PDF de un fabricante en un modelo 3D que un ingeniero puede revisar.">
+<link rel="canonical" href="https://jorgecarnicero.github.io/es/projects/ga2model.html">
+<link rel="alternate" hreflang="en" href="https://jorgecarnicero.github.io/projects/ga2model.html">
+<link rel="alternate" hreflang="es" href="https://jorgecarnicero.github.io/es/projects/ga2model.html">
+<link rel="alternate" hreflang="x-default" href="https://jorgecarnicero.github.io/projects/ga2model.html">
+<meta property="og:title" content="GA2MODEL | Jorge Carnicero">
+<meta property="og:description" content="Convierte los planos en PDF de un fabricante en un modelo 3D que un ingeniero puede revisar.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jorgecarnicero.github.io/es/projects/ga2model.html">
+<meta property="og:image" content="https://jorgecarnicero.github.io/assets/img/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F3F2EF">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css">
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/*.pdf"}}]},"eagerness":"moderate"}]}</script>
+<script src="../../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+<header><nav class="bar" aria-label="Principal"><a class="name" href="../index.html">Jorge Carnicero</a><a class="projects" href="../projects.html" aria-current=page>Proyectos</a><a class="cv" href="../../assets/Jorge_Carnicero_CV.pdf">CV</a><a class="lang" href="../../projects/ga2model.html" hreflang="en" lang="en" aria-label="View in English">EN</a><a class="go" href="mailto:jorgecarniceroprincipe@gmail.com">Escríbeme</a></nav></header>
+<main id="main">
+<article><div class="case"><h1>GA2MODEL</h1><p class="lead">Convierte los planos en PDF de un fabricante en un modelo 3D que un ingeniero puede revisar, y cada número indica de dónde se leyó.</p><div class="main"><figure><div class="frame line3 vessel" style="view-transition-name:ga2model"><div class="split pair" style="--n:50"><img src="../../assets/img/ga-drawing.webp" width="900" height="1543" alt="Alzado del recipiente BF-V-0016 en el plano del fabricante" decoding="async"><img src="../../assets/img/ga-model.webp" width="900" height="1543" alt="" class="over" decoding="async"><div class="line" role="slider" tabindex="0" aria-label="Mueve la línea entre: Plano, Modelo 3D" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><span class="side a" aria-hidden="true">Plano</span><span class="side b" aria-hidden="true">Modelo 3D</span><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M17 14l-8 8 8 8M27 14l8 8-8 8" fill="none" stroke="#fff" stroke-width="2.5"/></svg></div></div></div><figcaption>Recipiente BF-V-0016: el plano en PDF y el modelo 3D construido con los valores leídos en él.</figcaption></figure><ul class="links"><li><a href="https://hackatoneros.github.io/ga2model-demo/">Demo en vivo</a></li><li><a href="https://hackatoneros.github.io/ga2model-demo/video.html">Vídeo, 53 s</a></li><li><a href="https://github.com/Hackatoneros/GA2MODEL">Código</a></li></ul></div><div class="aside"><dl class="spec"><div><dt>Resultado</dt><dd>Segundo puesto en su categoría</dd></div><div><dt>Dónde</dt><dd>IndesIAHack, reto de Técnicas Reunidas</dd></div><div><dt>Cuándo</dt><dd>Noviembre de 2026, 3 días</dd></div><div><dt>Equipo</dt><dd>Adrián Hernández, Álvaro Pérez, Guillermo Ruiz de Azúa, Jorge Carnicero, Liam Esgueva</dd></div><div><dt>Tecnología</dt><dd>Python, PyMuPDF, agentes de Claude, Pydantic, IfcOpenShell, FastAPI, three.js</dd></div></dl></div></div>
+<div class="body"><section><h2>Problema</h2><div class="in"><p>Cada recipiente, columna y tanque de una planta llega como un plano en PDF. Antes de que entre en el modelo 3D de la planta, un ingeniero teclea a mano todas sus medidas: de 2 a 4 horas por equipo y revisión, según el enunciado del reto. Cuando llega una revisión nueva, la compara a ojo.</p></div></section><section><h2>Mi papel</h2><div class="in"><p>Trabajé en la interfaz, donde el ingeniero comprueba cada valor con el plano y el modelo 3D. También ayudé a decidir qué modelos de IA usar.</p></div></section><div class="wide"><figure class="one"><div class="frame line3"><picture><source media="(max-width:699px)" srcset="../../assets/img/ga-review-detail.webp" width="490" height="577"><img src="../../assets/img/ga-review.webp" width="1800" height="1128" alt="Pantalla de revisión: lista de valores, plano con el recuadro de origen marcado y modelo 3D" loading=lazy decoding="async"></picture></div><figcaption>La pantalla de revisión. Cada valor abre el plano por el recuadro del que se leyó.</figcaption></figure></div>
+<section><h2>Cómo funciona</h2><div class="in"><ol class="steps"><li><p><b>Leer.</b> Unas reglas extraen los valores del texto y de las líneas vectoriales del PDF. Cada valor guarda su unidad, el recuadro de la página del que sale y una confianza.</p></li><li><p><b>Comprobar.</b> Un modelo de visión rellena los huecos. Dos agentes críticos comparan el borrador con los documentos y tienen que citar el texto que han leído.</p></li><li><p><b>Modelar.</b> Los valores se convierten en un modelo IFC4, el estándar abierto para datos de construcción.</p></li><li><p><b>Revisar.</b> Al ingeniero solo le llegan los valores dudosos. Un clic abre el plano por el recuadro exacto del que salió un número.</p></li><li><p><b>Comparar.</b> Los cambios entre revisiones se ven pieza a pieza en 3D.</p></li></ol><p><b>La decisión clave:</b> nada se adivina en silencio. Un valor que no se ha leído no se dibuja: espera a una persona.</p></div></section>
+<section><h2>Resultado</h2><div class="in"><ul class="dots"><li>Segundo puesto en nuestra categoría.</li><li>Los 10 recipientes, columnas y tanques del conjunto de datos se convirtieron en modelos 3D.</li><li>En la columna de referencia se leyeron bien 360 de 360 valores, y 24 de 24 tubuladuras coincidieron con el modelo del cliente.</li><li>El borrador tarda de 11 a 30 segundos por revisión, solo con reglas.</li></ul></div></section><section><h2>Límites</h2><div class="in"><p>Las cifras de precisión salen del único equipo que tenía solución y modelo de referencia. No se midió el tiempo de revisión humana. Las bombas y los compresores solo se admiten en parte.</p></div></section>
+<section><h2>Enlaces</h2><div class="in"><ul class="links"><li><a href="https://hackatoneros.github.io/ga2model-demo/">Demo en vivo</a></li><li><a href="https://hackatoneros.github.io/ga2model-demo/video.html">Vídeo, 53 s</a></li><li><a href="https://github.com/Hackatoneros/GA2MODEL">Código</a></li></ul></div></section></div></article>
+<a class="next" href="autonomous-mobile-robots.html">Siguiente proyecto<b>Robots móviles autónomos</b></a>
+</main>
+<footer class="foot"><h2>¿Buscas a alguien de robótica o visión por computador?</h2><a class="mail" href="mailto:jorgecarniceroprincipe@gmail.com">jorgecarniceroprincipe@gmail.com</a>
+<ul><li><a href="../../assets/Jorge_Carnicero_CV.pdf">Descargar CV (PDF, en inglés)</a></li><li><a href="https://github.com/jorgecarnicero">GitHub</a></li><li><a href="https://www.linkedin.com/in/jorge-carnicero/">LinkedIn</a></li></ul>
+<i>Referencias disponibles si las pides.</i></footer>
+</body>
+</html>

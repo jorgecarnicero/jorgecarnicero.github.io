@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Autonomous Mobile Robots | Jorge Carnicero</title>
+<meta name="description" content="A robot that wakes up lost in a maze, works out where it is, plans a route and drives it.">
+<link rel="canonical" href="https://jorgecarnicero.github.io/projects/autonomous-mobile-robots.html">
+<link rel="alternate" hreflang="en" href="https://jorgecarnicero.github.io/projects/autonomous-mobile-robots.html">
+<link rel="alternate" hreflang="es" href="https://jorgecarnicero.github.io/es/projects/autonomous-mobile-robots.html">
+<link rel="alternate" hreflang="x-default" href="https://jorgecarnicero.github.io/projects/autonomous-mobile-robots.html">
+<meta property="og:title" content="Autonomous Mobile Robots | Jorge Carnicero">
+<meta property="og:description" content="A robot that wakes up lost in a maze, works out where it is, plans a route and drives it.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jorgecarnicero.github.io/projects/autonomous-mobile-robots.html">
+<meta property="og:image" content="https://jorgecarnicero.github.io/assets/img/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F3F2EF">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/*.pdf"}}]},"eagerness":"moderate"}]}</script>
+<script src="../assets/site.js" defer></script><script src="../assets/sim.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><nav class="bar" aria-label="Main"><a class="name" href="../index.html">Jorge Carnicero</a><a class="projects" href="../projects.html" aria-current=page>Projects</a><a class="cv" href="../assets/Jorge_Carnicero_CV.pdf">CV</a><a class="lang" href="../es/projects/autonomous-mobile-robots.html" hreflang="es" lang="es" aria-label="Ver en español">ES</a><a class="go" href="mailto:jorgecarniceroprincipe@gmail.com">Email me</a></nav></header>
+<main id="main">
+<article><div class="case"><h1>Autonomous Mobile Robots</h1><p class="lead">A robot that wakes up lost in a maze, works out where it is from LiDAR, plans a route and drives it.</p><div class="main"><figure><div class="sim" data-sim="{&quot;play&quot;: &quot;Play&quot;, &quot;pause&quot;: &quot;Pause&quot;, &quot;lost&quot;: &quot;Lost: 1,000 guesses&quot;, &quot;found&quot;: &quot;Found itself&quot;, &quot;drive&quot;: &quot;Localized: following the path&quot;, &quot;touch&quot;: &quot;Cut the corner and touched a wall&quot;, &quot;arrived&quot;: &quot;Arrived&quot;}"><div class="split" style="view-transition-name:autonomous-mobile-robots"><canvas role="img" aria-label="Simulation of a robot in a maze. In black, the real robot and its LiDAR. In red, its particles, its estimated position and the planned path."></canvas><div class="line" role="slider" tabindex="0" aria-label="Move the line between: Where the robot is, Where it thinks it is" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><span class="side a" aria-hidden="true">Where the robot is</span><span class="side b" aria-hidden="true">Where it thinks it is</span><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M17 14l-8 8 8 8M27 14l8 8-8 8" fill="none" stroke="#fff" stroke-width="2.5"/></svg></div></div><div class="ctl"><button type="button" data-play>Play</button><button type="button" data-reset>Get lost again</button><label>Looks ahead <input type="range" min="0.1" max="0.6" step="0.05" value="0.3"><output>0.30 m</output></label><span data-status role="status"></span></div></div><figcaption>A browser simulation that explains the idea, not the robot’s own code. Tap the maze to send the robot somewhere else, or change how far ahead it looks.</figcaption></figure><ul class="links"><li><a href="https://github.com/jorgecarnicero/autonomous-mobile-robotics-lab">Code</a></li><li><a href="https://github.com/jorgecarnicero/autonomous-mobile-robotics-lab/blob/simulation-project/sim_ws/src/amr_localization/src/particle_filter_cpp.cpp">C++ particle filter</a></li><li><a href="https://liiiaamm.github.io/autonomous-navigation-ros2/">Another demo in your browser, by Liam Esgueva</a></li></ul></div><div class="aside"><dl class="spec"><div><dt>Result</dt><dd>A real TurtleBot3 completed the whole run</dd></div><div><dt>Where</dt><dd>University course project, ICAI</dd></div><div><dt>When</dt><dd>January to May 2026</dd></div><div><dt>Team</dt><dd>Liam Esgueva, Andrés Gil Vicente, Jorge Carnicero</dd></div><div><dt>Stack</dt><dd>ROS 2 Humble, Python, C++17, NumPy, CoppeliaSim, Docker</dd></div></dl></div></div>
+<div class="body"><section><h2>Problem</h2><div class="in"><p>The robot has a map but does not know where on it it stands. It has to find itself, choose a route that keeps clear of the walls and follow it, using only LiDAR and wheel odometry.</p></div></section><section><h2>My role</h2><div class="in"><p>The three of us built it together, sharing the work across every part of the system. I also moved the heaviest parts of the localization and planning code to C++.</p></div></section>
+<section><h2>How it works</h2><div class="in"><ol class="steps"><li><p><b>Explore.</b> A wall follower keeps the robot moving while it is lost.</p></li><li><p><b>Localize.</b> A particle filter starts with 1,000 guesses spread over the map and keeps those that agree with the LiDAR. Once they form a single cluster, 25 are enough to track the robot.</p></li><li><p><b>Plan.</b> A* finds a path over a probabilistic roadmap, and the path is smoothed.</p></li><li><p><b>Drive.</b> Pure Pursuit steers towards a point 0.3 m ahead on the path.</p></li></ol><p><b>A choice that mattered:</b> how far ahead to look. At about 0.15 m the robot follows the path closely but weaves. At about 0.5 m it moves smoothly but cuts corners. We settled on 0.3 m.</p><p><b>Making it faster:</b> in simulation, the slowest parts of the particle filter and the planner moved from Python to C++17: moving the particles, casting the LiDAR rays, weighting, resampling and checking for walls. The ROS nodes stay in Python and call them through pybind11.</p><p><b>From simulation to the real robot:</b> the TurtleBot3’s Raspberry Pi could not run the particle filter while moving. The robot stops briefly for each correction and predicts its pose from odometry in between.</p></div></section>
+<section><h2>Result</h2><div class="in"><ul class="dots"><li>A physical TurtleBot3 Burger completed the whole run: it found itself, planned a route and drove it to the goal.</li></ul></div></section>
+<section><h2>Links</h2><div class="in"><ul class="links"><li><a href="https://github.com/jorgecarnicero/autonomous-mobile-robotics-lab">Code</a></li><li><a href="https://github.com/jorgecarnicero/autonomous-mobile-robotics-lab/blob/simulation-project/sim_ws/src/amr_localization/src/particle_filter_cpp.cpp">C++ particle filter</a></li><li><a href="https://liiiaamm.github.io/autonomous-navigation-ros2/">Another demo in your browser, by Liam Esgueva</a></li></ul><p>Course base material by Jaime Boal (ICAI).</p></div></section></div></article>
+<a class="next" href="padel-ai-system.html">Next project<b>Padel AI System</b></a>
+</main>
+<footer class="foot"><h2>Looking for a robotics or computer vision engineer?</h2><a class="mail" href="mailto:jorgecarniceroprincipe@gmail.com">jorgecarniceroprincipe@gmail.com</a>
+<ul><li><a href="../assets/Jorge_Carnicero_CV.pdf">Download CV (PDF)</a></li><li><a href="https://github.com/jorgecarnicero">GitHub</a></li><li><a href="https://www.linkedin.com/in/jorge-carnicero/">LinkedIn</a></li></ul>
+<i>References available on request.</i></footer>
+</body>
+</html>

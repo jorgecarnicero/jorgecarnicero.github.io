@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Autonomous Hospital Wheelchair | Jorge Carnicero</title>
+<meta name="description" content="You tell it where you need to go, and it drives you there through the hospital.">
+<link rel="canonical" href="https://jorgecarnicero.github.io/projects/hospital-wheelchair.html">
+<link rel="alternate" hreflang="en" href="https://jorgecarnicero.github.io/projects/hospital-wheelchair.html">
+<link rel="alternate" hreflang="es" href="https://jorgecarnicero.github.io/es/projects/hospital-wheelchair.html">
+<link rel="alternate" hreflang="x-default" href="https://jorgecarnicero.github.io/projects/hospital-wheelchair.html">
+<meta property="og:title" content="Autonomous Hospital Wheelchair | Jorge Carnicero">
+<meta property="og:description" content="You tell it where you need to go, and it drives you there through the hospital.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jorgecarnicero.github.io/projects/hospital-wheelchair.html">
+<meta property="og:image" content="https://jorgecarnicero.github.io/assets/img/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F3F2EF">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/*.pdf"}}]},"eagerness":"moderate"}]}</script>
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><nav class="bar" aria-label="Main"><a class="name" href="../index.html">Jorge Carnicero</a><a class="projects" href="../projects.html" aria-current=page>Projects</a><a class="cv" href="../assets/Jorge_Carnicero_CV.pdf">CV</a><a class="lang" href="../es/projects/hospital-wheelchair.html" hreflang="es" lang="es" aria-label="Ver en español">ES</a><a class="go" href="mailto:jorgecarniceroprincipe@gmail.com">Email me</a></nav></header>
+<main id="main">
+<article><div class="case"><h1>Autonomous Hospital Wheelchair</h1><p class="lead">You tell it where you need to go, and it drives you there through the hospital.</p><div class="main"><figure><div class="frame duo" style="view-transition-name:hospital-wheelchair"><img src="../assets/img/chair.webp" width="534" height="800" alt="The wheelchair on its AgileX base, with the electronics under the seat" decoding="async"><img src="../assets/img/chair-return.webp" width="533" height="799" alt="Jorge pushes the chair, with a teammate seated, along a corridor" decoding="async"></div><figcaption>Right: pushing the chair back to the start between runs.</figcaption></figure><ul class="links"><li><a href="https://www.socialtech-challenge.org/reto-2026/">Official results</a></li><li><a href="https://www.group.sener/en/?p=97593">Article by the Sener Foundation</a></li><li><a href="https://www.youtube.com/watch?v=xTgwlLxPTjQ">Event video, Loyola University</a></li></ul></div><div class="aside"><dl class="spec"><div><dt>Result</dt><dd>Second prize, and first for the presentation</dd></div><div><dt>Where</dt><dd>UNIJES SocialTech Challenge</dd></div><div><dt>When</dt><dd>September 2025 to June 2026</dd></div><div><dt>Team</dt><dd>Team of 4</dd></div><div><dt>Stack</dt><dd>ROS 2, NVIDIA Jetson, AgileX base, 360° LiDAR, cameras, speech recognition</dd></div></dl></div></div>
+<div class="body"><section><h2>Problem</h2><div class="in"><p>Getting around a hospital in a wheelchair often depends on someone being free to push it. The challenge was to build a chair that makes the trip alone, avoiding both fixed and moving obstacles.</p></div></section><section><h2>My role</h2><div class="in"><p>I wrote most of the software: computer vision, voice control and the ROS 2 modules running on the chair’s onboard computer. My three teammates focused mainly on the hardware.</p></div></section><div class="wide"><figure class=""><div class="frame duo"><img src="../assets/img/chair-build.webp" width="534" height="800" alt="The team working on the chair’s electronics" loading=lazy decoding="async"><img src="../assets/img/chair-team.webp" width="534" height="800" alt="The four members of the team behind the chair" loading=lazy decoding="async"></div><figcaption>Working on the chair, and the team.</figcaption></figure><figure class=""><div class="frame "><img src="../assets/img/chair-test.webp" width="799" height="533" alt="Three members of the team watch the test" loading=lazy decoding="async"></div><figcaption>Watching the test.</figcaption></figure></div>
+<section><h2>How it works</h2><div class="in"><ol class="steps"><li><p><b>Wake.</b> A spoken keyword activates the chair.</p></li><li><p><b>Ask.</b> The passenger says where they want to go, such as the operating room.</p></li><li><p><b>See.</b> A 360° LiDAR maps the space in real time, while the cameras measure depth and detect people.</p></li><li><p><b>Drive.</b> The chair follows its path, corrects its course as it moves and steers around obstacles.</p></li></ol><p>We mounted a wheelchair on top of an AgileX mobile base. Everything runs on ROS 2 on an NVIDIA Jetson on board.</p><p><b>The hard part:</b> a hospital leaves little room for mistakes, so we had to be especially careful with how the chair moved around people.</p></div></section>
+<section><h2>Result</h2><div class="in"><ul class="dots"><li>It drove with a person on board around a circuit that simulated a hospital, at Loyola University’s clinical simulation centre in Seville.</li><li>Second prize among four universities, awarded for the project’s “quality and feasibility”.</li><li>First place for the presentation.</li></ul></div></section><div class="wide"><figure class=""><div class="frame "><img src="../assets/img/chair-stage.webp" width="799" height="533" alt="The team presents the chair on stage" loading=lazy decoding="async"></div><figcaption>Presenting the project.</figcaption></figure><figure class=""><div class="frame "><img src="../assets/img/chair-end.webp" width="800" height="534" alt="The team celebrates in front of the event banner" loading=lazy decoding="async"></div><figcaption>At the end of the challenge.</figcaption></figure></div>
+<section><h2>Links</h2><div class="in"><ul class="links"><li><a href="https://www.socialtech-challenge.org/reto-2026/">Official results</a></li><li><a href="https://www.group.sener/en/?p=97593">Article by the Sener Foundation</a></li><li><a href="https://www.youtube.com/watch?v=xTgwlLxPTjQ">Event video, Loyola University</a></li></ul><p>The code is not public because it is a university project.</p></div></section></div></article>
+<a class="next" href="ga2model.html">Next project<b>GA2MODEL</b></a>
+</main>
+<footer class="foot"><h2>Looking for a robotics or computer vision engineer?</h2><a class="mail" href="mailto:jorgecarniceroprincipe@gmail.com">jorgecarniceroprincipe@gmail.com</a>
+<ul><li><a href="../assets/Jorge_Carnicero_CV.pdf">Download CV (PDF)</a></li><li><a href="https://github.com/jorgecarnicero">GitHub</a></li><li><a href="https://www.linkedin.com/in/jorge-carnicero/">LinkedIn</a></li></ul>
+<i>References available on request.</i></footer>
+</body>
+</html>

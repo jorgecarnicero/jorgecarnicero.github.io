@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GA2MODEL | Jorge Carnicero</title>
+<meta name="description" content="Turns a vendor’s PDF drawings into a 3D model an engineer can review.">
+<link rel="canonical" href="https://jorgecarnicero.github.io/projects/ga2model.html">
+<link rel="alternate" hreflang="en" href="https://jorgecarnicero.github.io/projects/ga2model.html">
+<link rel="alternate" hreflang="es" href="https://jorgecarnicero.github.io/es/projects/ga2model.html">
+<link rel="alternate" hreflang="x-default" href="https://jorgecarnicero.github.io/projects/ga2model.html">
+<meta property="og:title" content="GA2MODEL | Jorge Carnicero">
+<meta property="og:description" content="Turns a vendor’s PDF drawings into a 3D model an engineer can review.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jorgecarnicero.github.io/projects/ga2model.html">
+<meta property="og:image" content="https://jorgecarnicero.github.io/assets/img/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F3F2EF">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/*.pdf"}}]},"eagerness":"moderate"}]}</script>
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><nav class="bar" aria-label="Main"><a class="name" href="../index.html">Jorge Carnicero</a><a class="projects" href="../projects.html" aria-current=page>Projects</a><a class="cv" href="../assets/Jorge_Carnicero_CV.pdf">CV</a><a class="lang" href="../es/projects/ga2model.html" hreflang="es" lang="es" aria-label="Ver en español">ES</a><a class="go" href="mailto:jorgecarniceroprincipe@gmail.com">Email me</a></nav></header>
+<main id="main">
+<article><div class="case"><h1>GA2MODEL</h1><p class="lead">Turns a vendor’s PDF drawings into a 3D model an engineer can review, with every number traced to where it was read.</p><div class="main"><figure><div class="frame line3 vessel" style="view-transition-name:ga2model"><div class="split pair" style="--n:50"><img src="../assets/img/ga-drawing.webp" width="900" height="1543" alt="Side view of vessel BF-V-0016 in the vendor’s drawing" decoding="async"><img src="../assets/img/ga-model.webp" width="900" height="1543" alt="" class="over" decoding="async"><div class="line" role="slider" tabindex="0" aria-label="Move the line between: Drawing, 3D model" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><span class="side a" aria-hidden="true">Drawing</span><span class="side b" aria-hidden="true">3D model</span><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M17 14l-8 8 8 8M27 14l8 8-8 8" fill="none" stroke="#fff" stroke-width="2.5"/></svg></div></div></div><figcaption>Vessel BF-V-0016: the PDF drawing and the 3D model built from the values read in it.</figcaption></figure><ul class="links"><li><a href="https://hackatoneros.github.io/ga2model-demo/">Live demo</a></li><li><a href="https://hackatoneros.github.io/ga2model-demo/video.html">Video, 53 s</a></li><li><a href="https://github.com/Hackatoneros/GA2MODEL">Code</a></li></ul></div><div class="aside"><dl class="spec"><div><dt>Result</dt><dd>Second place in its category</dd></div><div><dt>Where</dt><dd>IndesIAHack, challenge by Técnicas Reunidas</dd></div><div><dt>When</dt><dd>November 2026, 3 days</dd></div><div><dt>Team</dt><dd>Adrián Hernández, Álvaro Pérez, Guillermo Ruiz de Azúa, Jorge Carnicero, Liam Esgueva</dd></div><div><dt>Stack</dt><dd>Python, PyMuPDF, Claude agents, Pydantic, IfcOpenShell, FastAPI, three.js</dd></div></dl></div></div>
+<div class="body"><section><h2>Problem</h2><div class="in"><p>Every vessel, column and tank in a plant arrives as a PDF drawing. Before it enters the plant’s 3D model, an engineer types in every dimension by hand: 2 to 4 hours per item and revision, according to the challenge brief. When a new revision arrives, they compare it by eye.</p></div></section><section><h2>My role</h2><div class="in"><p>I worked on the interface, where the engineer checks each value against the drawing and the 3D model. I also helped decide which AI models to use.</p></div></section><div class="wide"><figure class="one"><div class="frame line3"><picture><source media="(max-width:699px)" srcset="../assets/img/ga-review-detail.webp" width="490" height="577"><img src="../assets/img/ga-review.webp" width="1800" height="1128" alt="The review screen: a list of values on the left, the drawing with the source box marked and the 3D model" loading=lazy decoding="async"></picture></div><figcaption>The review screen. Each value opens the drawing at the box it was read from.</figcaption></figure></div>
+<section><h2>How it works</h2><div class="in"><ol class="steps"><li><p><b>Read.</b> Rules extract values from the PDF text and vector lines. Each value keeps its unit, its source box on the page and a confidence.</p></li><li><p><b>Check.</b> A vision model fills the gaps. Two critic agents compare the draft with the documents and must cite the text they read.</p></li><li><p><b>Model.</b> The values become an IFC4 model, the open standard for building data.</p></li><li><p><b>Review.</b> Only the doubtful values reach the engineer. One click opens the drawing at the exact box a number came from.</p></li><li><p><b>Compare.</b> Changes between revisions are shown part by part in 3D.</p></li></ol><p><b>The key decision:</b> nothing is guessed in silence. A value that was not read is not drawn; it waits for a person.</p></div></section>
+<section><h2>Result</h2><div class="in"><ul class="dots"><li>Second place in our category.</li><li>All 10 vessels, columns and tanks in the dataset became 3D models.</li><li>On the reference column, 360 of 360 values were read correctly and 24 of 24 nozzles matched the client’s own model.</li><li>The draft takes 11 to 30 seconds per revision with rules only.</li></ul></div></section><section><h2>Limits</h2><div class="in"><p>The accuracy figures come from the one item that had both an answer key and a reference model. Human review time was not measured. Pumps and compressors are only partly supported.</p></div></section>
+<section><h2>Links</h2><div class="in"><ul class="links"><li><a href="https://hackatoneros.github.io/ga2model-demo/">Live demo</a></li><li><a href="https://hackatoneros.github.io/ga2model-demo/video.html">Video, 53 s</a></li><li><a href="https://github.com/Hackatoneros/GA2MODEL">Code</a></li></ul></div></section></div></article>
+<a class="next" href="autonomous-mobile-robots.html">Next project<b>Autonomous Mobile Robots</b></a>
+</main>
+<footer class="foot"><h2>Looking for a robotics or computer vision engineer?</h2><a class="mail" href="mailto:jorgecarniceroprincipe@gmail.com">jorgecarniceroprincipe@gmail.com</a>
+<ul><li><a href="../assets/Jorge_Carnicero_CV.pdf">Download CV (PDF)</a></li><li><a href="https://github.com/jorgecarnicero">GitHub</a></li><li><a href="https://www.linkedin.com/in/jorge-carnicero/">LinkedIn</a></li></ul>
+<i>References available on request.</i></footer>
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Padel AI System | Jorge Carnicero</title>
+<meta name="description" content="A chair umpire that watches a padel serve through one phone camera and calls it valid or fault.">
+<link rel="canonical" href="https://jorgecarnicero.github.io/projects/padel-ai-system.html">
+<link rel="alternate" hreflang="en" href="https://jorgecarnicero.github.io/projects/padel-ai-system.html">
+<link rel="alternate" hreflang="es" href="https://jorgecarnicero.github.io/es/projects/padel-ai-system.html">
+<link rel="alternate" hreflang="x-default" href="https://jorgecarnicero.github.io/projects/padel-ai-system.html">
+<meta property="og:title" content="Padel AI System | Jorge Carnicero">
+<meta property="og:description" content="A chair umpire that watches a padel serve through one phone camera and calls it valid or fault.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jorgecarnicero.github.io/projects/padel-ai-system.html">
+<meta property="og:image" content="https://jorgecarnicero.github.io/assets/img/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F3F2EF">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/*.pdf"}}]},"eagerness":"moderate"}]}</script>
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><nav class="bar" aria-label="Main"><a class="name" href="../index.html">Jorge Carnicero</a><a class="projects" href="../projects.html" aria-current=page>Projects</a><a class="cv" href="../assets/Jorge_Carnicero_CV.pdf">CV</a><a class="lang" href="../es/projects/padel-ai-system.html" hreflang="es" lang="es" aria-label="Ver en español">ES</a><a class="go" href="mailto:jorgecarniceroprincipe@gmail.com">Email me</a></nav></header>
+<main id="main">
+<article><div class="case"><h1>Padel AI System</h1><p class="lead">A chair umpire that watches a padel serve through one phone camera and calls it valid or fault.</p><div class="main"><figure><div class="frame left" style="view-transition-name:padel-ai-system"><img src="../assets/img/padel-6.webp" width="1100" height="619" alt="A serve marked as valid: the ball is below the waist line" decoding="async"></div><figcaption>The app’s own evidence image, in black and white. In red, what it drew: the ball, the waist line and the call.</figcaption></figure><ul class="links"><li><a href="https://github.com/jorgecarnicero/Padel-AI-System">Code</a></li><li><a href="https://github.com/jorgecarnicero/Padel-AI-System/blob/main/documentation.pdf">Report (PDF, in Spanish)</a></li></ul></div><div class="aside"><dl class="spec"><div><dt>Result</dt><dd>Judges serves in real time, at 20 to 25 fps</dd></div><div><dt>Where</dt><dd>Computer Vision I, ICAI</dd></div><div><dt>When</dt><dd>Finished January 2026</dd></div><div><dt>Team</dt><dd>Jorge Carnicero, Andrés Gil Vicente</dd></div><div><dt>Stack</dt><dd>Python, OpenCV, YOLOv8-Pose, Kalman filter, Streamlit</dd></div></dl></div></div>
+<div class="body"><section><h2>Problem</h2><div class="in"><p>In padel, the ball must be hit at or below waist height on the serve. It happens in an instant, and amateur matches have no umpire. We wanted to judge it with a single phone camera.</p></div></section><section><h2>My role</h2><div class="in"><p>I built the padel vision: the colour and motion masks, the ball tracking, the player’s pose and the serve decision. The visual password that unlocks the app was not my part.</p></div></section>
+<section><h2>How it works</h2><div class="in"><ol class="steps"><li><p><b>Find the ball.</b> Colour and motion masks locate it, optical flow refines the track and a Kalman filter covers the frames where it disappears.</p></li><li><p><b>Find the waist.</b> YOLOv8-Pose gives the player’s hips and ankles.</p></li><li><p><b>Detect the hit.</b> A peak in the ball’s acceleration marks the impact.</p></li><li><p><b>Decide.</b> The ball’s height at impact is compared with the waist line. The app shows the call and saves a photo finish.</p></li></ol><p>To unlock the app, you show the camera a sequence of four hand-drawn shapes, recognised with classical vision.</p></div></section>
+<section><h2>Result</h2><div class="in"><ul class="dots"><li>Runs in real time at 20 to 25 frames per second.</li><li>Every serve leaves an image as evidence.</li></ul></div></section><div class="wide"><figure class=""><div class="frame left"><img src="../assets/img/padel-1.webp" width="1100" height="619" alt="Serve marked as valid" loading=lazy decoding="async"></div></figure><figure class=""><div class="frame left"><img src="../assets/img/padel-5.webp" width="1100" height="619" alt="Serve marked as invalid" loading=lazy decoding="async"></div></figure></div>
+<section><h2>Links</h2><div class="in"><ul class="links"><li><a href="https://github.com/jorgecarnicero/Padel-AI-System">Code</a></li><li><a href="https://github.com/jorgecarnicero/Padel-AI-System/blob/main/documentation.pdf">Report (PDF, in Spanish)</a></li></ul></div></section></div></article>
+<a class="next" href="kindling.html">Next project<b>Kindling</b></a>
+</main>
+<footer class="foot"><h2>Looking for a robotics or computer vision engineer?</h2><a class="mail" href="mailto:jorgecarniceroprincipe@gmail.com">jorgecarniceroprincipe@gmail.com</a>
+<ul><li><a href="../assets/Jorge_Carnicero_CV.pdf">Download CV (PDF)</a></li><li><a href="https://github.com/jorgecarnicero">GitHub</a></li><li><a href="https://www.linkedin.com/in/jorge-carnicero/">LinkedIn</a></li></ul>
+<i>References available on request.</i></footer>
+</body>
+</html>
